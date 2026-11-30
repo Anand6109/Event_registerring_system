@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Registration System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">ER</span>
+        <div>
+          <h1>Event Registration</h1>
+          <p class="subtitle">Express.js + MongoDB</p>
+        </div>
+      </div>
+      <nav class="nav-actions" id="nav-actions"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="events">Events</button>
+      <button class="tab" data-tab="registrations">My Registrations</button>
+      <button class="tab hidden" id="organizer-tab" data-tab="organizer">Organizer Panel</button>
+    </div>
+
+    <!-- Events Tab -->
+    <section id="tab-events" class="tab-panel active">
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Search events by title, description, or location..." />
+        <select id="category-filter">
+          <option value="all">All Categories</option>
+          <option value="conference">Conference</option>
+          <option value="workshop">Workshop</option>
+          <option value="meetup">Meetup</option>
+          <option value="webinar">Webinar</option>
+          <option value="cultural">Cultural</option>
+          <option value="sports">Sports</option>
+          <option value="other">Other</option>
+        </select>
+        <button class="btn btn-secondary" id="refresh-events">Refresh</button>
+      </div>
+      <div id="events-grid" class="grid"></div>
+    </section>
+
+    <!-- My Registrations Tab -->
+    <section id="tab-registrations" class="tab-panel">
+      <div id="registrations-list" class="stack"></div>
+    </section>
+
+    <!-- Organizer Panel Tab -->
+    <section id="tab-organizer" class="tab-panel">
+      <div class="card">
+        <h2>Create New Event</h2>
+        <form id="create-event-form" class="form-grid">
+          <input type="text" name="title" placeholder="Event Title" required />
+          <select name="category">
+            <option value="conference">Conference</option>
+            <option value="workshop">Workshop</option>
+            <option value="meetup">Meetup</option>
+            <option value="webinar">Webinar</option>
+            <option value="cultural">Cultural</option>
+            <option value="sports">Sports</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="text" name="location" placeholder="Location" required />
+          <input type="number" name="capacity" placeholder="Capacity" min="1" value="50" required />
+          <label>Start Date/Time <input type="datetime-local" name="startDate" required /></label>
+          <label>End Date/Time <input type="datetime-local" name="endDate" required /></label>
+          <textarea name="description" placeholder="Event description..." rows="3" class="full-span" required></textarea>
+          <button type="submit" class="btn btn-primary full-span">Create Event</button>
+        </form>
+      </div>
+      <div id="organizer-events" class="stack" style="margin-top: 1.5rem;"></div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">Sign In</h2>
+        <button class="icon-btn" id="close-auth-modal">&times;</button>
+      </div>
+      <form id="auth-form" class="stack">
+        <input type="text" id="auth-name" placeholder="Full Name" class="hidden" />
+        <input type="email" id="auth-email" placeholder="Email Address" required />
+        <input type="password" id="auth-password" placeholder="Password (min 6 chars)" required />
+        <select id="auth-role" class="hidden">
+          <option value="user">Attendee (User)</option>
+          <option value="organizer">Event Organizer</option>
+        </select>
+        <button type="submit" class="btn btn-primary" id="auth-submit-btn">Sign In</button>
+      </form>
+      <p class="modal-footer-text">
+        <span id="auth-toggle-text">Don't have an account?</span>
+        <button type="button" class="link-btn" id="auth-toggle-btn">Register</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Event Details & Registration Modal -->
+  <div id="event-modal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="event-modal-title">Event Details</h2>
+        <button class="icon-btn" id="close-event-modal">&times;</button>
+      </div>
+      <div id="event-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
